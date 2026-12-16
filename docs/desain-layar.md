@@ -6,7 +6,7 @@ Spesifikasi tiga layar utama. Visual mengacu pada `prototipe/index.html` dan tok
 
 - **Tujuan**: gambaran seluruh 12 bulan 2027 dan penanda pengingat.
 - **Isi**: judul, 3 kartu statistik (total pengingat, bulan ini, terdekat), tabel ringkasan 12 bulan (Januari–Desember; jumlah hari, pengingat, terdekat), aksi "Buka Bulan Ini" dan "Tambah Pengingat".
-- **Data**: total pengingat = jumlah kolom Pengingat pada tabel (24).
+- **Data**: total pengingat = jumlah kolom Pengingat pada tabel (26). Maret = 7 pengingat: 3 pada 3 Maret ditambah 4 pada 9, 12, 18, dan 26 Maret (sesuai titik di Tampilan Bulan).
 - **Responsif**: kartu statistik turun kolom otomatis; tabel dapat digulir horizontal pada layar sempit.
 
 ## 2. Tampilan Bulan (mis. Maret 2027)
@@ -28,6 +28,15 @@ Spesifikasi tiga layar utama. Visual mengacu pada `prototipe/index.html` dan tok
 - **Validasi**: judul kosong dan tanggal di luar 2027 menampilkan pesan galat di bawah isian, dengan `aria-describedby`.
 - **Aksi**: Simpan (utama), Batal.
 - **Responsif**: isian memakai `repeat(auto-fit, minmax(220px, 1fr))`; Catatan selalu selebar penuh.
+
+## Belum diprototipekan
+
+Hal berikut hanya ada di spesifikasi ini dan belum digambarkan di `prototipe/index.html`; diimplementasikan pada task kode berikutnya:
+
+- label aksesibel pada titik `●` (mis. "3 pengingat");
+- keadaan kosong Detail Tanggal;
+- pesan galat validasi dengan `aria-describedby`;
+- grid 7 kolom Tampilan Bulan (prototipe memakai daftar per minggu).
 
 ## Titik henti responsif
 
