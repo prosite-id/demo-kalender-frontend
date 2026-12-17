@@ -4,6 +4,37 @@ const BULAN_INDO = [
   'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
 ];
 
+const HTML_ESCAPE_MAP = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+};
+
+function escapeHtml(text) {
+  return text.replace(/[&<>"']/g, (char) => HTML_ESCAPE_MAP[char]);
+}
+
+function validateJamFormat(jam) {
+  if (!/^\d{2}\.\d{2}$/.test(jam)) {
+    throw new TypeError('Jam harus format HH.MM (contoh: 08.00)');
+  }
+  const [hour, minute] = jam.split('.').map(Number);
+  if (hour > 23 || minute > 59) {
+    throw new RangeError('Jam harus 00.00-23.59');
+  }
+}
+
+const MAX_JUDUL_LENGTH = 100;
+const MAX_CATATAN_LENGTH = 500;
+
+function validateStringLength(str, maxLength, fieldName) {
+  if (str.length > maxLength) {
+    throw new RangeError(`${fieldName} maksimal ${maxLength} karakter`);
+  }
+}
+
 function formatTanggalLengkap(date) {
   const hari = HARI_INDO[date.getDay()];
   const tanggal = date.getDate();
@@ -36,6 +67,11 @@ export function createDetailTanggal(tanggal, pengingats = []) {
     }
     if (p.catatan !== undefined && typeof p.catatan !== 'string') {
       throw new TypeError(`Pengingat ${i}: catatan harus string atau undefined`);
+    }
+    validateJamFormat(p.jam);
+    validateStringLength(p.judul, MAX_JUDUL_LENGTH, `Pengingat ${i} judul`);
+    if (p.catatan) {
+      validateStringLength(p.catatan, MAX_CATATAN_LENGTH, `Pengingat ${i} catatan`);
     }
   });
 
@@ -87,9 +123,11 @@ export function createDetailTanggal(tanggal, pengingats = []) {
       }
 
       const items = this.pengingats.map((p) => {
-        const catatan = p.catatan ? `<p class="detail-tanggal__catatan">${p.catatan}</p>` : '';
+        const escapedJudul = escapeHtml(p.judul);
+        const escapedCatatan = p.catatan ? escapeHtml(p.catatan) : '';
+        const catatan = escapedCatatan ? `<p class="detail-tanggal__catatan">${escapedCatatan}</p>` : '';
         return `<div class="detail-tanggal__item">
-          <h3 class="detail-tanggal__item-judul">${p.jam} · ${p.judul}</h3>
+          <h3 class="detail-tanggal__item-judul">${p.jam} · ${escapedJudul}</h3>
           ${catatan}
         </div>`;
       }).join('');

@@ -237,12 +237,41 @@ describe('DetailTanggal', () => {
       assert.ok(!html.includes('detail-tanggal__catatan'));
     });
 
-    test('judul dengan karakter spesial di-escape dengan aman', () => {
+    test('judul dengan HTML tags di-escape (XSS prevention)', () => {
       const tanggal = new Date(2027, 2, 3);
-      const pengingats = [{ jam: '08.00', judul: 'Rapat "penting"' }];
+      const pengingats = [{ jam: '08.00', judul: '<script>alert("xss")</script>' }];
       const detail = createDetailTanggal(tanggal, pengingats);
       const html = detail.render();
-      assert.ok(html.includes('Rapat "penting"'));
+      assert.ok(html.includes('&lt;script&gt;'));
+      assert.ok(!html.includes('<script>'));
+      assert.ok(!html.includes('alert'));
+    });
+
+    test('catatan dengan HTML tags di-escape (XSS prevention)', () => {
+      const tanggal = new Date(2027, 2, 3);
+      const pengingats = [{ jam: '08.00', judul: 'Normal', catatan: '<img src=x onerror="alert(1)">' }];
+      const detail = createDetailTanggal(tanggal, pengingats);
+      const html = detail.render();
+      assert.ok(html.includes('&lt;img'));
+      assert.ok(!html.includes('<img'));
+      assert.ok(!html.includes('onerror'));
+    });
+
+    test('judul dengan ampersand di-escape', () => {
+      const tanggal = new Date(2027, 2, 3);
+      const pengingats = [{ jam: '08.00', judul: 'A & B' }];
+      const detail = createDetailTanggal(tanggal, pengingats);
+      const html = detail.render();
+      assert.ok(html.includes('&amp;'));
+      assert.ok(!html.includes(' & '));
+    });
+
+    test('judul dengan kutip tunggal di-escape', () => {
+      const tanggal = new Date(2027, 2, 3);
+      const pengingats = [{ jam: '08.00', judul: "Rapat 'penting'" }];
+      const detail = createDetailTanggal(tanggal, pengingats);
+      const html = detail.render();
+      assert.ok(html.includes('&#39;'));
     });
 
     test('tanggal 29 Februari tidak ada di 2027 (non-leap year)', () => {
@@ -263,6 +292,105 @@ describe('DetailTanggal', () => {
       const pengingats = [{ jam: '23.59', judul: 'Menit terakhir hari' }];
       const detail = createDetailTanggal(tanggal, pengingats);
       assert.equal(detail.pukulTerawal, '23.59');
+    });
+  });
+
+  describe('Jam format validation', () => {
+    test('jam format HH.MM valid diterima', () => {
+      const tanggal = new Date(2027, 2, 3);
+      const pengingats = [{ jam: '14.30', judul: 'Rapat' }];
+      const detail = createDetailTanggal(tanggal, pengingats);
+      assert.ok(detail);
+    });
+
+    test('jam format invalid ditolak - tanpa titik', () => {
+      const tanggal = new Date(2027, 2, 3);
+      assert.throws(
+        () => createDetailTanggal(tanggal, [{ jam: '1430', judul: 'Rapat' }]),
+        { message: /Jam harus format HH.MM/ }
+      );
+    });
+
+    test('jam format invalid ditolak - hanya satu digit', () => {
+      const tanggal = new Date(2027, 2, 3);
+      assert.throws(
+        () => createDetailTanggal(tanggal, [{ jam: '8.00', judul: 'Rapat' }]),
+        { message: /Jam harus format HH.MM/ }
+      );
+    });
+
+    test('jam format invalid ditolak - lebih dari 2 digit per bagian', () => {
+      const tanggal = new Date(2027, 2, 3);
+      assert.throws(
+        () => createDetailTanggal(tanggal, [{ jam: '144.30', judul: 'Rapat' }]),
+        { message: /Jam harus format HH.MM/ }
+      );
+    });
+
+    test('jam range invalid - jam 24 ditolak', () => {
+      const tanggal = new Date(2027, 2, 3);
+      assert.throws(
+        () => createDetailTanggal(tanggal, [{ jam: '24.00', judul: 'Rapat' }]),
+        { message: /Jam harus 00.00-23.59/ }
+      );
+    });
+
+    test('jam range invalid - menit 60 ditolak', () => {
+      const tanggal = new Date(2027, 2, 3);
+      assert.throws(
+        () => createDetailTanggal(tanggal, [{ jam: '14.60', judul: 'Rapat' }]),
+        { message: /Jam harus 00.00-23.59/ }
+      );
+    });
+
+    test('jam range valid - jam 23 menit 59 diterima', () => {
+      const tanggal = new Date(2027, 2, 3);
+      const pengingats = [{ jam: '23.59', judul: 'Rapat' }];
+      const detail = createDetailTanggal(tanggal, pengingats);
+      assert.ok(detail);
+    });
+  });
+
+  describe('String length limits', () => {
+    test('judul dengan 100 karakter diterima', () => {
+      const tanggal = new Date(2027, 2, 3);
+      const judul100 = 'a'.repeat(100);
+      const pengingats = [{ jam: '08.00', judul: judul100 }];
+      const detail = createDetailTanggal(tanggal, pengingats);
+      assert.ok(detail);
+    });
+
+    test('judul lebih dari 100 karakter ditolak', () => {
+      const tanggal = new Date(2027, 2, 3);
+      const judul101 = 'a'.repeat(101);
+      assert.throws(
+        () => createDetailTanggal(tanggal, [{ jam: '08.00', judul: judul101 }]),
+        { message: /judul maksimal 100 karakter/ }
+      );
+    });
+
+    test('catatan dengan 500 karakter diterima', () => {
+      const tanggal = new Date(2027, 2, 3);
+      const catatan500 = 'a'.repeat(500);
+      const pengingats = [{ jam: '08.00', judul: 'Rapat', catatan: catatan500 }];
+      const detail = createDetailTanggal(tanggal, pengingats);
+      assert.ok(detail);
+    });
+
+    test('catatan lebih dari 500 karakter ditolak', () => {
+      const tanggal = new Date(2027, 2, 3);
+      const catatan501 = 'a'.repeat(501);
+      assert.throws(
+        () => createDetailTanggal(tanggal, [{ jam: '08.00', judul: 'Rapat', catatan: catatan501 }]),
+        { message: /catatan maksimal 500 karakter/ }
+      );
+    });
+
+    test('catatan kosong diterima', () => {
+      const tanggal = new Date(2027, 2, 3);
+      const pengingats = [{ jam: '08.00', judul: 'Rapat', catatan: '' }];
+      const detail = createDetailTanggal(tanggal, pengingats);
+      assert.ok(detail);
     });
   });
 });
