@@ -1,0 +1,12 @@
+{
+  "name": "demo-kalender-frontend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Frontend kalender 2027 dengan pengingat per tanggal",
+  "scripts": {
+    "test": "node --test 'src/**/*.test.js'"
+  },
+  "keywords": ["kalender", "2027", "pengingat"],
+  "author": "Prosite",
+  "license": "UNLICENSED"
+}
