@@ -1,0 +1,80 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-light);
+}
+
+.app-header {
+  background-color: var(--bg-white);
+  border-bottom: 1px solid var(--border-light);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.app-header h1 {
+  margin-bottom: 16px;
+  color: var(--text-dark);
+  font-size: 28px;
+}
+
+.view-switcher {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.view-switcher button {
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  border: 2px solid var(--border-light);
+  background-color: var(--bg-white);
+  color: var(--text-gray);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 44px;
+}
+
+.view-switcher button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.view-switcher button.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.app-content {
+  flex: 1;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .app-header {
+    padding: 16px;
+  }
+
+  .app-header h1 {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .app-content {
+    padding: 16px;
+  }
+
+  .view-switcher {
+    gap: 4px;
+  }
+
+  .view-switcher button {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}

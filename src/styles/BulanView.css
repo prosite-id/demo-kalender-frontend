@@ -1,0 +1,119 @@
+.bulan-view {
+  background-color: var(--bg-white);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.bulan-view__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.bulan-view__header .btn {
+  flex-shrink: 0;
+}
+
+.bulan-view__judul {
+  color: var(--text-dark);
+  font-size: 24px;
+  margin: 0;
+  flex: 1;
+  min-width: 200px;
+}
+
+.bulan-view__navigasi {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.bulan-view__navigasi .btn {
+  flex: 1;
+  min-width: 150px;
+}
+
+.bulan-view__weeks {
+  margin-bottom: 24px;
+}
+
+.bulan-view__week {
+  margin-bottom: 20px;
+  padding: 16px;
+  background-color: var(--bg-light);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--primary);
+}
+
+.bulan-view__week-title {
+  font-size: 16px;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  margin: 0 0 8px 0;
+}
+
+.bulan-view__week-dates {
+  color: var(--text-gray);
+  font-size: 14px;
+  margin: 0;
+  word-break: break-word;
+  line-height: 1.6;
+}
+
+.bulan-view__keterangan {
+  font-size: 12px;
+  color: var(--text-gray);
+  font-style: italic;
+  text-align: center;
+  margin: 20px 0 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+@media (max-width: 720px) {
+  .bulan-view {
+    padding: 16px;
+  }
+
+  .bulan-view__header {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .bulan-view__judul {
+    font-size: 18px;
+  }
+
+  .bulan-view__navigasi {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .bulan-view__navigasi .btn {
+    min-width: 120px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .bulan-view__week {
+    margin-bottom: 16px;
+    padding: 12px;
+  }
+
+  .bulan-view__week-title {
+    font-size: 14px;
+  }
+
+  .bulan-view__week-dates {
+    font-size: 12px;
+  }
+
+  .bulan-view__keterangan {
+    font-size: 11px;
+  }
+}
