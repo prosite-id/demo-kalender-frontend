@@ -75,6 +75,19 @@
   border-top: 1px solid var(--border-light);
 }
 
+.bulan-view__aksi {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+.bulan-view__aksi .btn {
+  flex: 0 0 auto;
+}
+
 @media (max-width: 720px) {
   .bulan-view {
     padding: 16px;
@@ -115,5 +128,15 @@
 
   .bulan-view__keterangan {
     font-size: 11px;
+  }
+
+  .bulan-view__aksi {
+    flex-direction: column;
+    padding-top: 16px;
+    margin-top: 16px;
+  }
+
+  .bulan-view__aksi .btn {
+    width: 100%;
   }
 }

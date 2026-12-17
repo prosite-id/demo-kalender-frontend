@@ -11,6 +11,7 @@ interface BulanViewProps {
   reminders: Reminder[];
   onNavigate?: (direction: 'prev' | 'next') => void;
   onBack?: () => void;
+  onAddReminder?: () => void;
 }
 
 const BULAN_INDO = [
@@ -31,6 +32,7 @@ export default function BulanView({
   reminders,
   onNavigate,
   onBack,
+  onAddReminder,
 }: BulanViewProps) {
   const data = useMemo(() => {
     const tanggalList = Array.from({ length: HARI_PER_BULAN[monthIndex] }, (_, i) =>
@@ -113,6 +115,12 @@ export default function BulanView({
       <p className="bulan-view__keterangan">
         ● = tanggal yang memiliki pengingat. Ketuk tanggal untuk melihat detailnya.
       </p>
+
+      <div className="bulan-view__aksi">
+        <button className="btn btn-primary" onClick={onAddReminder}>
+          + Tambah Pengingat
+        </button>
+      </div>
     </div>
   );
 }

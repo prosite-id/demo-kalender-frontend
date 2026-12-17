@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Kalender from './components/Kalender';
 import BulanView from './components/BulanView';
+import AddReminderForm from './components/AddReminderForm';
 import './App.css';
 
 interface Reminder {
@@ -12,13 +13,19 @@ interface Reminder {
 }
 
 export default function App() {
-  const [reminders] = useState<Reminder[]>([
+  const [reminders, setReminders] = useState<Reminder[]>([
     { tanggal: new Date(2027, 0, 5), judul: 'Rapat Tim' },
     { tanggal: new Date(2027, 2, 15), judul: 'Presentasi' },
     { tanggal: new Date(2027, 5, 20), judul: 'Deadline Proyek' },
   ]);
   const [viewMode, setViewMode] = useState<'calendar' | 'month'>('calendar');
   const [selectedMonth, setSelectedMonth] = useState(0);
+  const [showAddReminderForm, setShowAddReminderForm] = useState(false);
+
+  const handleAddReminder = (reminder: Reminder) => {
+    setReminders((prev) => [...prev, reminder]);
+    setShowAddReminderForm(false);
+  };
 
   return (
     <div className="app">
@@ -48,6 +55,7 @@ export default function App() {
               setSelectedMonth(month);
               setViewMode('month');
             }}
+            onAddReminder={() => setShowAddReminderForm(true)}
           />
         ) : (
           <BulanView
@@ -61,9 +69,17 @@ export default function App() {
               }
             }}
             onBack={() => setViewMode('calendar')}
+            onAddReminder={() => setShowAddReminderForm(true)}
           />
         )}
       </main>
+
+      {showAddReminderForm && (
+        <AddReminderForm
+          onSave={handleAddReminder}
+          onCancel={() => setShowAddReminderForm(false)}
+        />
+      )}
     </div>
   );
 }

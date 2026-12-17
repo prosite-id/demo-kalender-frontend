@@ -1,0 +1,241 @@
+.add-reminder-form__overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.add-reminder-form__modal {
+  background-color: var(--bg-white);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.add-reminder-form__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.add-reminder-form__header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text-dark);
+}
+
+.add-reminder-form__close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text-gray);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -4px;
+  transition: color 0.2s ease;
+}
+
+.add-reminder-form__close:hover {
+  color: var(--text-dark);
+}
+
+.add-reminder-form__close:focus {
+  outline: 2px solid var(--primary);
+  border-radius: 4px;
+}
+
+.add-reminder-form__form {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 20px;
+}
+
+.add-reminder-form__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.add-reminder-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.add-reminder-form__field--full {
+  grid-column: 1 / -1;
+}
+
+.add-reminder-form__field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.add-reminder-form__required {
+  color: var(--danger);
+}
+
+.add-reminder-form__field input,
+.add-reminder-form__field textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-dark);
+  min-height: 38px;
+  transition: all 0.2s ease;
+}
+
+.add-reminder-form__field input:focus,
+.add-reminder-form__field textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.add-reminder-form__field textarea {
+  resize: vertical;
+  min-height: 90px;
+  font-family: inherit;
+}
+
+.add-reminder-form__error {
+  font-size: 12px;
+  color: var(--danger);
+  margin-top: 4px;
+}
+
+.add-reminder-form__warna-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.add-reminder-form__warna-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--warna);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.add-reminder-form__warna-btn:hover {
+  transform: scale(1.1);
+}
+
+.add-reminder-form__warna-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+.add-reminder-form__warna-btn.active {
+  border-color: var(--text-dark);
+  box-shadow: 0 0 0 2px var(--bg-white), 0 0 0 4px var(--warna);
+}
+
+.add-reminder-form__preview {
+  background-color: #fff4d6;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 14px;
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+.add-reminder-form__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.add-reminder-form__actions button {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 720px) {
+  .add-reminder-form__overlay {
+    padding: 12px;
+  }
+
+  .add-reminder-form__modal {
+    max-width: 100%;
+  }
+
+  .add-reminder-form__header {
+    padding: 16px;
+  }
+
+  .add-reminder-form__header h2 {
+    font-size: 18px;
+  }
+
+  .add-reminder-form__form {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .add-reminder-form__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .add-reminder-form__actions {
+    flex-direction: column;
+  }
+
+  .add-reminder-form__actions button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .add-reminder-form__overlay,
+  .add-reminder-form__modal {
+    animation: none;
+  }
+}
