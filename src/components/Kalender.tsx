@@ -9,6 +9,7 @@ interface Reminder {
 interface KalenderProps {
   reminders: Reminder[];
   onMonthSelect?: (monthIndex: number) => void;
+  onAddReminder?: () => void;
 }
 
 const BULAN_INDO = [
@@ -19,7 +20,7 @@ const BULAN_INDO = [
 const HARI_PER_BULAN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const TAHUN = 2027;
 
-export default function Kalender({ reminders, onMonthSelect }: KalenderProps) {
+export default function Kalender({ reminders, onMonthSelect, onAddReminder }: KalenderProps) {
   const stats = useMemo(() => {
     const totalReminders = reminders.length;
     const monthlyStats = Array.from({ length: 12 }, (_, month) => {
@@ -92,7 +93,7 @@ export default function Kalender({ reminders, onMonthSelect }: KalenderProps) {
 
       <div className="kalender__aksi">
         <button className="btn btn-primary">Buka Bulan Ini</button>
-        <button className="btn btn-secondary">Tambah Pengingat</button>
+        <button className="btn btn-secondary" onClick={onAddReminder}>Tambah Pengingat</button>
       </div>
     </div>
   );
