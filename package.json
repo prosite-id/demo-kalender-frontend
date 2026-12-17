@@ -4,9 +4,35 @@
   "type": "module",
   "description": "Frontend kalender 2027 dengan pengingat per tanggal",
   "scripts": {
-    "test": "node --test 'src/**/*.test.js'"
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "tsc --noEmit",
+    "test": "node --test 'src/**/*.test.{ts,js}'"
   },
-  "keywords": ["kalender", "2027", "pengingat"],
+  "keywords": [
+    "kalender",
+    "2027",
+    "pengingat"
+  ],
   "author": "Prosite",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.4.14",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4"
+  }
 }

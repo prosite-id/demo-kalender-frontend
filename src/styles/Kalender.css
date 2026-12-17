@@ -1,0 +1,117 @@
+.kalender {
+  background-color: var(--bg-white);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.kalender__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat {
+  background-color: var(--bg-light);
+  padding: 16px;
+  border-radius: var(--radius);
+  text-align: center;
+  border-left: 4px solid var(--primary);
+}
+
+.stat b {
+  display: block;
+  font-size: 24px;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.stat span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-gray);
+  font-weight: 500;
+}
+
+.kalender__tabel {
+  margin-bottom: 24px;
+  overflow-x: auto;
+}
+
+.kalender__tabel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.kalender__tabel th {
+  background-color: var(--primary);
+  color: white;
+  font-weight: 600;
+  padding: 12px;
+  text-align: left;
+}
+
+.kalender__tabel td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.kalender__tabel tbody tr {
+  transition: background-color 0.3s ease;
+}
+
+.kalender__tabel tbody tr:hover {
+  background-color: rgba(59, 130, 246, 0.05);
+  cursor: pointer;
+}
+
+.kalender__aksi {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.kalender__aksi .btn {
+  flex: 1;
+  min-width: 150px;
+}
+
+@media (max-width: 720px) {
+  .kalender {
+    padding: 16px;
+  }
+
+  .kalender__stats {
+    grid-template-columns: 1fr;
+    margin-bottom: 24px;
+  }
+
+  .stat {
+    padding: 12px;
+  }
+
+  .stat b {
+    font-size: 18px;
+  }
+
+  .kalender__tabel {
+    margin-bottom: 16px;
+  }
+
+  .kalender__tabel th,
+  .kalender__tabel td {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .kalender__aksi {
+    gap: 8px;
+  }
+
+  .kalender__aksi .btn {
+    min-width: 100px;
+    font-size: 12px;
+  }
+}
