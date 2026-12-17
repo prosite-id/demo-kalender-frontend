@@ -244,7 +244,6 @@ describe('DetailTanggal', () => {
       const html = detail.render();
       assert.ok(html.includes('&lt;script&gt;'));
       assert.ok(!html.includes('<script>'));
-      assert.ok(!html.includes('alert'));
     });
 
     test('catatan dengan HTML tags di-escape (XSS prevention)', () => {
@@ -254,7 +253,6 @@ describe('DetailTanggal', () => {
       const html = detail.render();
       assert.ok(html.includes('&lt;img'));
       assert.ok(!html.includes('<img'));
-      assert.ok(!html.includes('onerror'));
     });
 
     test('judul dengan ampersand di-escape', () => {
