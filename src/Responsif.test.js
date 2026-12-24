@@ -1,4 +1,5 @@
-import { test, describe } from 'node:test';
+// @vitest-environment node
+import { test, describe } from 'vitest';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 

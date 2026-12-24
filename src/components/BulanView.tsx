@@ -1,27 +1,16 @@
 import { useMemo } from 'react';
+import { YEAR, MONTHS, DAYS, daysInMonth, isoDate, longDate } from '../dates';
+import type { Reminder } from '../reminders';
 import '../styles/BulanView.css';
-
-interface Reminder {
-  tanggal: Date;
-  judul: string;
-}
 
 interface BulanViewProps {
   monthIndex: number;
   reminders: Reminder[];
   onNavigate?: (direction: 'prev' | 'next') => void;
+  onDateSelect?: (date: string) => void;
   onBack?: () => void;
   onAddReminder?: () => void;
 }
-
-const BULAN_INDO = [
-  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-];
-
-const HARI_INDO = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-const HARI_PER_BULAN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-const TAHUN = 2027;
 
 function getWeekNumber(date: Date): number {
   return Math.ceil(date.getDate() / 7);
@@ -31,12 +20,13 @@ export default function BulanView({
   monthIndex,
   reminders,
   onNavigate,
+  onDateSelect,
   onBack,
   onAddReminder,
 }: BulanViewProps) {
   const data = useMemo(() => {
-    const tanggalList = Array.from({ length: HARI_PER_BULAN[monthIndex] }, (_, i) =>
-      new Date(TAHUN, monthIndex, i + 1)
+    const tanggalList = Array.from({ length: daysInMonth(monthIndex) }, (_, i) =>
+      new Date(YEAR, monthIndex, i + 1)
     );
 
     const weeks: Record<number, Date[]> = {};
@@ -46,23 +36,14 @@ export default function BulanView({
       weeks[weekNum].push(date);
     });
 
-    const remindersByDate: Record<number, Reminder[]> = {};
-    reminders.forEach((reminder) => {
-      if (
-        reminder.tanggal.getMonth() === monthIndex &&
-        reminder.tanggal.getFullYear() === TAHUN
-      ) {
-        const key = reminder.tanggal.getTime();
-        if (!remindersByDate[key]) remindersByDate[key] = [];
-        remindersByDate[key].push(reminder);
-      }
-    });
+    const remindersByDate: Record<string, Reminder[]> = {};
+    reminders.forEach((r) => (remindersByDate[r.date] ??= []).push(r));
 
     return { weeks, remindersByDate };
   }, [monthIndex, reminders]);
 
-  const prevMonth = monthIndex === 0 ? 'Desember' : BULAN_INDO[monthIndex - 1];
-  const nextMonth = monthIndex === 11 ? 'Januari' : BULAN_INDO[monthIndex + 1];
+  const prevMonth = MONTHS[(monthIndex + 11) % 12];
+  const nextMonth = MONTHS[(monthIndex + 1) % 12];
 
   return (
     <div className="bulan-view">
@@ -70,7 +51,7 @@ export default function BulanView({
         <button onClick={onBack} className="btn btn-secondary">
           ← Kembali
         </button>
-        <h2 className="bulan-view__judul">{BULAN_INDO[monthIndex]} {TAHUN}</h2>
+        <h2 className="bulan-view__judul">{MONTHS[monthIndex]} {YEAR}</h2>
       </div>
 
       <div className="bulan-view__navigasi">
@@ -93,20 +74,27 @@ export default function BulanView({
             return (
               <div key={weekNum} className="bulan-view__week">
                 <h3 className="bulan-view__week-title">
-                  Minggu {weekNum} ({firstTgl}–{lastTgl} {BULAN_INDO[monthIndex]})
+                  Minggu {weekNum} ({firstTgl}–{lastTgl} {MONTHS[monthIndex]})
                 </h3>
-                <p className="bulan-view__week-dates">
-                  {tanggalInWeek
-                    .map((date) => {
-                      const hari = HARI_INDO[date.getDay()].substring(0, 3);
-                      const tgl = date.getDate();
-                      const hasReminder = data.remindersByDate[date.getTime()]
-                        ? ' ●'
-                        : '';
-                      return `${hari} ${tgl}${hasReminder}`;
-                    })
-                    .join(' · ')}
-                </p>
+                <div className="bulan-view__week-dates">
+                  {tanggalInWeek.map((date) => {
+                    const iso = isoDate(date);
+                    const found = data.remindersByDate[iso];
+                    return (
+                      <button
+                        key={iso}
+                        type="button"
+                        className="bulan-view__date"
+                        aria-label={longDate(iso) + (found ? `, ${found.length} pengingat` : '')}
+                        onClick={() => onDateSelect?.(iso)}
+                      >
+                        <span>{DAYS[date.getDay()].substring(0, 3)}</span>
+                        <b>{date.getDate()}</b>
+                        {found && <span className="bulan-view__dot" style={{ color: found[0].color }}>●</span>}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             );
           })}

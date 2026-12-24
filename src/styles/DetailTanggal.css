@@ -1,0 +1,75 @@
+.detail-tanggal {
+  background-color: var(--bg-white);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.detail-tanggal__judul {
+  color: var(--text-dark);
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.detail-tanggal__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.detail-tanggal__daftar {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.detail-tanggal__item {
+  background-color: var(--bg-light);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.detail-tanggal__item h3 {
+  color: var(--text-dark);
+  font-size: 16px;
+}
+
+.detail-tanggal__item p {
+  color: var(--text-gray);
+  font-size: 14px;
+  margin-top: 4px;
+  white-space: pre-line;
+}
+
+.detail-tanggal__kosong {
+  background-color: var(--bg-light);
+  border-radius: var(--radius);
+  color: var(--text-gray);
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.detail-tanggal__aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 720px) {
+  .detail-tanggal {
+    padding: 16px;
+  }
+
+  .detail-tanggal__judul {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .detail-tanggal__aksi .btn {
+    width: 100%;
+  }
+}
