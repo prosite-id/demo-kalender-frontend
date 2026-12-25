@@ -1,65 +1,40 @@
 import { useMemo } from 'react';
+import { YEAR, MONTHS, daysInMonth, isoDate, shortDate } from '../dates';
+import type { Reminder } from '../reminders';
 import '../styles/Kalender.css';
 
-interface Reminder {
-  tanggal: Date;
-  judul: string;
-}
-
 interface KalenderProps {
+  /** In order of date. */
   reminders: Reminder[];
   onMonthSelect?: (monthIndex: number) => void;
   onAddReminder?: () => void;
 }
 
-const BULAN_INDO = [
-  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-];
-
-const HARI_PER_BULAN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-const TAHUN = 2027;
-
 export default function Kalender({ reminders, onMonthSelect, onAddReminder }: KalenderProps) {
+  const now = new Date();
+  const today = isoDate(now);
+  const currentMonth = now.getMonth();
   const stats = useMemo(() => {
-    const totalReminders = reminders.length;
-    const monthlyStats = Array.from({ length: 12 }, (_, month) => {
-      const monthReminders = reminders.filter(
-        (r) => r.tanggal.getMonth() === month && r.tanggal.getFullYear() === TAHUN
-      );
-      const count = monthReminders.length;
-      const earliest = monthReminders.length > 0
-        ? new Date(Math.min(...monthReminders.map((r) => r.tanggal.getTime())))
-        : null;
-      return { month, count, earliest };
+    const monthlyStats = MONTHS.map((name, month) => {
+      const monthReminders = reminders.filter((r) => Number(r.date.split('-')[1]) === month + 1);
+      return { month, name, count: monthReminders.length, earliest: monthReminders[0]?.date };
     });
-
-    const currentMonth = new Date().getMonth();
-    const remindersThisMonth = monthlyStats[currentMonth].count;
-    const earliestReminder = monthlyStats[currentMonth].earliest;
-
-    return { totalReminders, monthlyStats, remindersThisMonth, earliestReminder };
-  }, [reminders]);
-
-  const formatDate = (date: Date) => {
-    const tgl = date.getDate();
-    const bln = BULAN_INDO[date.getMonth()].substring(0, 3);
-    return `${tgl} ${bln} ${TAHUN}`;
-  };
+    return { monthlyStats, nearest: reminders.find((r) => r.date >= today)?.date };
+  }, [reminders, today]);
 
   return (
     <div className="kalender">
       <div className="kalender__stats">
         <div className="stat">
-          <b>{stats.totalReminders}</b>
+          <b>{reminders.length}</b>
           <span>Total pengingat 2027</span>
         </div>
         <div className="stat">
-          <b>{stats.remindersThisMonth}</b>
+          <b>{stats.monthlyStats[currentMonth].count}</b>
           <span>Pengingat bulan ini</span>
         </div>
         <div className="stat">
-          <b>{stats.earliestReminder ? formatDate(stats.earliestReminder) : '–'}</b>
+          <b>{stats.nearest ? `${shortDate(stats.nearest)} ${YEAR}` : '–'}</b>
           <span>Pengingat terdekat</span>
         </div>
       </div>
@@ -81,10 +56,10 @@ export default function Kalender({ reminders, onMonthSelect, onAddReminder }: Ka
                 onClick={() => onMonthSelect?.(stat.month)}
                 style={{ cursor: onMonthSelect ? 'pointer' : 'default' }}
               >
-                <td>{BULAN_INDO[stat.month]}</td>
-                <td>{HARI_PER_BULAN[stat.month]}</td>
+                <td>{stat.name}</td>
+                <td>{daysInMonth(stat.month)}</td>
                 <td>{stat.count}</td>
-                <td>{stat.earliest ? `${stat.earliest.getDate()} ${BULAN_INDO[stat.earliest.getMonth()].substring(0, 3)}` : '–'}</td>
+                <td>{stat.earliest ? shortDate(stat.earliest) : '–'}</td>
               </tr>
             ))}
           </tbody>
@@ -92,7 +67,7 @@ export default function Kalender({ reminders, onMonthSelect, onAddReminder }: Ka
       </div>
 
       <div className="kalender__aksi">
-        <button className="btn btn-primary">Buka Bulan Ini</button>
+        <button className="btn btn-primary" onClick={() => onMonthSelect?.(currentMonth)}>Buka Bulan Ini</button>
         <button className="btn btn-secondary" onClick={onAddReminder}>Tambah Pengingat</button>
       </div>
     </div>
